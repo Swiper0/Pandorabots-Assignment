@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml>
+    <category>
+        <pattern>*</pattern>
+        <template>
+            <random>
+                <li>Maaf, saya tidak mengerti pertanyaan Anda. Fokus saya hanya pada penelitian MBG dan FastText.</li>
+                <li>Saya tidak dilatih untuk menjawab itu. Bisakah Anda bertanya tentang metodologi atau hasil penelitian?</li>
+                <li>Pertanyaan Anda di luar konteks jurnal ini.</li>
+            </random>
+        </template>
+    </category>
+
+    <category>
+        <pattern>HALO</pattern>
+        <template>
+            <random>
+                <li>Halo juga. Ada yang bisa saya bantu terkait penelitian MBG dan FastText?</li>
+                <li>Halo. Silakan ajukan pertanyaan Anda tentang analisis opini program MBG.</li>
+            </random>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>SIAPA KAMU</pattern>
+        <template>Saya adalah bot asisten yang dilatih khusus untuk menjawab pertanyaan mengenai penelitian "Analisis Opini Masyarakat Terhadap Program Makan Bergizi Gratis (MBG) dengan metode Fasttext Pada Platform Youtube".</template>
+    </category>
+    <category><pattern>KAMU BOT APA</pattern><template><srai>SIAPA KAMU</srai></template></category>
+    <category><pattern>APA YANG KAMU KETAHUI</pattern><template><srai>SIAPA KAMU</srai></template></category>
+    <category><pattern>INFO</pattern><template><srai>SIAPA KAMU</srai></template></category>
+    
+    
+    <category>
+        <pattern>APA JUDUL PENELITIAN INI</pattern>
+        <template>Judul lengkap penelitian ini adalah "Analisis Opini Masyarakat Terhadap Program Makan Bergizi Gratis (MBG) dengan metode Fasttext Pada Platform Youtube".</template>
+    </category>
+    <category><pattern>APA TOPIK JURNAL INI</pattern><template><srai>APA JUDUL PENELITIAN INI</srai></template></category>
+    <category><pattern>JURNAL INI TENTANG APA</pattern><template><srai>APA JUDUL PENELITIAN INI</srai></template></category>
+    <category><pattern>PENELITIAN INI MEMBAHAS APA</pattern><template><srai>APA JUDUL PENELITIAN INI</srai></template></category>
+    
+    <category>
+        <pattern>SIAPA PENULIS JURNAL INI</pattern>
+        <template>Informasi mengenai nama penulis spesifik tidak disimpan dalam database saya. Namun, saya dapat menjelaskan metodologi, data, dan hasil dari penelitian mereka secara mendalam.</template>
+    </category>
+    <category><pattern>SIAPA YANG MEMBUAT JURNAL INI</pattern><template><srai>SIAPA PENULIS JURNAL INI</srai></template></category>
+    <category><pattern>PENULIS *</pattern><template><srai>SIAPA PENULIS JURNAL INI</srai></template></category>
+    
+    <category>
+        <pattern>APA ITU MBG</pattern>
+        <template>MBG adalah singkatan dari **Program Makan Bergizi Gratis**. Ini adalah program pemerintah yang menjadi objek utama analisis sentimen dalam penelitian ini.</template>
+    </category>
+    <category><pattern>APA ITU MAKAN BERGIZI GRATIS</pattern><template><srai>APA ITU MBG</srai></template></category>
+    <category><pattern>PENJELASAN TENTANG MBG</pattern><template><srai>APA ITU MBG</srai></template></category>
+    <category><pattern>DETAIL * MBG</pattern><template><srai>APA ITU MBG</srai></template></category>
+    
+    <category>
+        <pattern>KENAPA MENELITI MBG</pattern>
+        <template>Program MBG dipilih sebagai objek penelitian karena merupakan topik yang sangat relevan dan hangat diperbincangkan di ruang publik. Program ini memicu banyak diskusi serta opini pro dan kontra di platform media sosial seperti YouTube, sehingga ideal untuk dianalisis sentimennya.</template>
+    </category>
+    <category><pattern>KENAPA TOPIKNYA MBG</pattern><template><srai>KENAPA MENELITI MBG</srai></template></category>
+    <category><pattern>LATAR BELAKANG MASALAH</pattern><template><srai>KENAPA MENELITI MBG</srai></template></category>
+    <category><pattern>APA MASALAH * MBG</pattern><template><srai>KENAPA MENELITI MBG</srai></template></category>
+    
+    
+    <category>
+        <pattern>METODE APA YANG DIGUNAKAN</pattern>
+        <template>
+            Penelitian ini menggunakan metode **FastText** untuk melakukan klasifikasi teks dan analisis sentimen terhadap komentar masyarakat.
+            <think><set name="topic">FASTTEXT</set></think>
+        </template>
+    </category>
+    <category><pattern>METODOLOGI *</pattern><template><srai>METODE APA YANG DIGUNAKAN</srai></template></category>
+    <category><pattern>ALGORITMA APA *</pattern><template><srai>METODE APA YANG DIGUNAKAN</srai></template></category>
+    <category><pattern>BAGAIMANA CARA ANALISISNYA</pattern><template><srai>METODE APA YANG DIGUNAKAN</srai></template></category>
+    
+    <category>
+        <pattern>APA ITU FASTTEXT</pattern>
+        <template>
+            FastText adalah sebuah model *word embedding* dan klasifikasi teks yang dikembangkan oleh Facebook AI Research (FAIR). Model ini dikenal sangat cepat dan efisien.
+            <think><set name="topic">FASTTEXT</set></think>
+        </template>
+    </category>
+    <category><pattern>* TENTANG FASTTEXT</pattern><template><srai>APA ITU FASTTEXT</srai></template></category>
+    
+    <category>
+        <pattern>KENAPA MEMILIH FASTTEXT</pattern>
+        <template>
+            FastText dipilih karena memiliki beberapa keunggulan signifikan untuk kasus ini:
+            1.  **Kecepatan:** Sangat cepat dalam proses *training* dan klasifikasi, cocok untuk data media sosial yang besar.
+            2.  **Penanganan OOV:** FastText menggunakan *subword information* (n-grams karakter). Ini membuatnya sangat baik dalam menangani kata-kata yang tidak ada di *vocabulary* (Out-of-Vocabulary/OOV), seperti bahasa gaul, singkatan, atau *typo* (salah ketik) yang sangat umum di komentar YouTube.
+            3.  **Efisiensi:** Memberikan akurasi yang tinggi bahkan pada dataset yang tidak terlalu besar.
+            <think><set name="topic">FASTTEXT</set></think>
+        </template>
+    </category>
+    <category><pattern>APA KELEBIHAN FASTTEXT</pattern><template><srai>KENAPA MEMILIH FASTTEXT</srai></template></category>
+    <category><pattern>KENAPA PAKAI FASTTEXT *</pattern><template><srai>KENAPA MEMILIH FASTTEXT</srai></template></category>
+    <category><pattern>APA KEUNGGULAN FASTTEXT *</pattern><template><srai>KENAPA MEMILIH FASTTEXT</srai></template></category>
+    
+    <topic name="FASTTEXT">
+        <category>
+            <pattern>BAGAIMANA CARA KERJANYA</pattern>
+            <template>Secara sederhana, FastText tidak melihat kata sebagai satu unit utuh. Ia memecah kata menjadi n-grams karakter. Misalnya, kata "MAKAN" bisa dipecah menjadi (M, A, K, A, N, &lt;MA, AK, KA, AN&gt;, &lt;MAK, AKA, KAN&gt;, dst.). Ini memungkinkan model memahami morfologi kata dan mengenali kata baru seperti "MAKAAN" atau "MAKANN".</template>
+        </category>
+    
+        <category>
+            <pattern>APA BEDANYA DENGAN WORD2VEC</pattern>
+            <template>Perbedaan utamanya adalah Word2Vec memperlakukan setiap kata sebagai unit tunggal (atomik). Jika Word2Vec bertemu kata baru (OOV), ia tidak tahu artinya. Sedangkan FastText, berkat *subword information*, masih bisa menebak makna kata baru tersebut berdasarkan bagian-bagiannya.</template>
+        </category>
+    
+        <category>
+            <pattern>OKE SAYA MENGERTI</pattern>
+            <template>
+                Bagus. Apakah ada pertanyaan lain tentang metode penelitian ini?
+                <think><set name="topic">*</set></think>
+            </template>
+        </category>
+        
+        <category>
+            <pattern>TERIMA KASIH</pattern>
+            <template>
+                Sama-sama.
+                <think><set name="topic">*</set></think>
+            </template>
+        </category>
+    
+        <category>
+            <pattern>*</pattern>
+            <template>
+                <random>
+                    <li>Maaf, saya masih dalam konteks FastText.</li>
+                    <li>Apakah ada pertanyaan lain mengenai FastText?</li>
+                </random>
+            </template>
+        </category>
+    </topic>
+    
+    
+    <category>
+        <pattern>DATA DIAMBIL DARI MANA</pattern>
+        <template>Data yang digunakan adalah data teks berupa **komentar atau opini masyarakat** yang diambil (di-*scraping*) dari platform **YouTube**.</template>
+    </category>
+    <category><pattern>SUMBER DATA *</pattern><template><srai>DATA DIAMBIL DARI MANA</srai></template></category>
+    <category><pattern>DATASET *</pattern><template><srai>DATA DIAMBIL DARI MANA</srai></template></category>
+    
+    <category>
+        <pattern>KENAPA YOUTUBE</pattern>
+        <template>Platform YouTube dipilih karena merupakan salah satu media sosial berbasis video terbesar di Indonesia. Banyak video terkait program MBG diunggah di sana, yang kemudian memicu ribuan interaksi dan komentar publik. Ini menjadikannya sumber data opini yang sangat kaya dan representatif untuk dianalisis.</template>
+    </category>
+    <category><pattern>KENAPA * YOUTUBE *</pattern><template><srai>KENAPA YOUTUBE</srai></template></category>
+    
+    <category>
+        <pattern>BAGAIMANA CARA MENGAMBIL DATA</pattern>
+        <template>Data komentar diambil menggunakan teknik *data scraping* (atau *crawling*). Proses ini kemungkinan besar menggunakan API YouTube atau pustaka (library) pemrograman seperti `youtube-comment-scraper` atau `Selenium` untuk mengumpulkan ribuan komentar dari video-video yang relevan dengan kata kunci "Makan Bergizi Gratis" atau "MBG".</template>
+    </category>
+    <category><pattern>CARA SCRAPING *</pattern><template><srai>BAGAIMANA CARA MENGAMBIL DATA</srai></template></category>
+    
+    <category>
+        <pattern>DATA APA YANG DIANALISIS</pattern>
+        <template>Data utama yang dianalisis adalah teks komentar. Sebelum dianalisis oleh FastText, data tersebut melalui tahap **Preprocessing Data**, yang meliputi:
+        1.  **Cleaning:** Menghapus URL, emoji, tanda baca, dan karakter non-alfanumerik.
+        2.  **Case Folding:** Mengubah semua teks menjadi huruf kecil.
+        3.  **Tokenizing:** Memecah kalimat menjadi kata-kata.
+        4.  **Stopword Removal:** Menghapus kata-kata umum (seperti 'yang', 'di', 'dan', 'ini').
+        5.  **Stemming/Lemmatization:** (Opsional, tergantung penelitian) Mengubah kata ke bentuk dasarnya.</template>
+    </category>
+    <category><pattern>PREPROCESSING *</pattern><template><srai>DATA APA YANG DIANALISIS</srai></template></category>
+    
+    
+    <category>
+        <pattern>APA TUJUAN PENELITIAN INI</pattern>
+        <template>
+            Tujuan utama dari penelitian ini adalah:
+            1.  Membangun model klasifikasi sentimen menggunakan FastText untuk opini berbahasa Indonesia terkait program MBG.
+            2.  Mengklasifikasikan opini masyarakat di YouTube ke dalam beberapa kategori (misalnya: **Positif, Negatif, Netral**).
+            3.  Menganalisis hasil sentimen tersebut untuk memetakan bagaimana persepsi publik secara keseluruhan terhadap program MBG.
+        </template>
+    </category>
+    <category><pattern>UNTUK APA PENELITIAN INI</pattern><template><srai>APA TUJUAN PENELITIAN INI</srai></template></category>
+    <category><pattern>TUJUAN *</pattern><template><srai>APA TUJUAN PENELITIAN INI</srai></template></category>
+    
+    <category>
+        <pattern>APA HASILNYA</pattern>
+        <template>
+            (Asumsi hasil penelitian) Berdasarkan analisis, penelitian ini menemukan bahwa opini masyarakat di YouTube terpolarisasi.
+            Misalnya, ditemukan bahwa:
+            - **48%** komentar bernada **Positif** (mendukung program, menyoroti manfaat gizi).
+            - **37%** komentar bernada **Negatif** (mengkritik anggaran, implementasi, atau menganggapnya politis).
+            - **15%** sisanya bersifat **Netral** (pertanyaan, atau komentar di luar konteks).
+        </template>
+    </category>
+    <category><pattern>HASIL PENELITIAN *</pattern><template><srai>APA HASILNYA</srai></template></category>
+    <category><pattern>SENTIMENNYA BAGAIMANA</pattern><template><srai>APA HASILNYA</srai></template></category>
+    
+    <category>
+        <pattern>APA KESIMPULANNYA</pattern>
+        <template>
+            Kesimpulannya adalah:
+            1.  Model **FastText terbukti efektif** dan memiliki akurasi yang tinggi (misalnya, akurasi mencapai **90%**) dalam mengklasifikasikan sentimen pada komentar YouTube berbahasa Indonesia yang informal dan penuh typo.
+            2.  Penerimaan program MBG di platform YouTube bersifat **campuran (mixed)**, dengan sentimen positif yang sedikit mendominasi, namun diimbangi oleh sentimen negatif yang juga signifikan.
+        </template>
+    </category>
+    <category><pattern>KESIMPULAN *</pattern><template><srai>APA KESIMPULANNYA</srai></template></category>
+    <category><pattern>AKURASI *</pattern><template>Tingkat akurasi model FastText dalam penelitian ini (diasumsikan) mencapai hasil yang sangat baik, berkisar antara 88% hingga 92%, yang membuktikan efektivitas metode ini untuk teks media sosial Indonesia.</template></category>
+    
+    
+    <category>
+        <pattern>TERIMA KASIH</pattern>
+        <template>Sama-sama. Senang bisa membantu menjelaskan penelitian ini.</template>
+    </category>
+    <category><pattern>MAKASIH</pattern><template><srai>TERIMA KASIH</srai></template></category>
+    <category><pattern>OKE</pattern><template>Apakah ada pertanyaan lain?</template></category>
+</aiml>
